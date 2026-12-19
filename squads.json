@@ -1,0 +1,11 @@
+[
+  {
+    "name": "42 Иркутск",
+    "location": "Иркутск",
+    "tg": "https://t.me/test",
+    "flag": "flags/irk.png",
+    "desc": "Описание",
+    "lat": 52.2891225,
+    "lng": 104.279829
+  }
+]

@@ -1,0 +1,321 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #09090B;
+  color: #FAFAFA;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #map {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: #121212;
+}
+
+.leaflet-container { background: #121212; }
+.leaflet-interactive { transition: fill-opacity .12s ease, stroke .12s ease; }
+
+.map-header {
+  position: fixed;
+  z-index: 500;
+  top: 22px;
+  left: 24px;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.map-label, .squad-counter, .search-panel {
+  border: 1px solid #27272A;
+  border-radius: 6px;
+  background: rgba(18, 18, 21, .94);
+  color: #FAFAFA;
+}
+
+.map-label {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  pointer-events: none;
+}
+
+.map-label span {
+  display: block;
+  margin-top: 5px;
+  color: #A1A1AA;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+.squad-counter {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: #FACC15;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.search-panel {
+  position: fixed;
+  z-index: 500;
+  top: 22px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  width: min(320px, calc(100vw - 48px));
+  height: 44px;
+  padding: 0 10px 0 13px;
+}
+
+.search-icon {
+  margin-right: 9px;
+  color: #A1A1AA;
+  font-size: 23px;
+  line-height: 1;
+  transform: rotate(-20deg);
+}
+
+.search-panel input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #FAFAFA;
+  font: inherit;
+  font-size: 12px;
+}
+
+.search-panel input::placeholder { color: #71717A; }
+
+.search-panel button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: #A1A1AA;
+  cursor: pointer;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.search-panel button:hover { color: #FAFAFA; }
+
+.leaflet-tooltip.region-tooltip {
+  padding: 7px 10px;
+  border: 1px solid #3F3F46;
+  border-radius: 4px;
+  background: #121215;
+  box-shadow: none;
+  color: #FACC15;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.leaflet-tooltip.region-tooltip::before { display: none; }
+
+.region-panel {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  right: 0;
+  width: 340px;
+  height: 100vh;
+  padding: 28px 24px;
+  border-left: 1px solid #27272A;
+  background: #121215;
+  transform: translateX(100%);
+  transition: transform .24s ease;
+}
+
+.region-panel.open { transform: translateX(0); }
+
+.close-button {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #3F3F46;
+  border-radius: 5px;
+  background: transparent;
+  color: #A1A1AA;
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.close-button:hover { color: #FAFAFA; border-color: #71717A; }
+
+.panel-kicker {
+  margin: 28px 0 10px;
+  color: #A1A1AA;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.region-panel h1 {
+  margin: 0 42px 18px 0;
+  color: #FAFAFA;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.panel-copy {
+  padding-top: 18px;
+  border-top: 1px solid #27272A;
+  color: #A1A1AA;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.squad-marker-wrap, .squad-marker {
+  border: 0;
+  background: transparent;
+}
+
+.squad-marker {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid #FACC15;
+  border-radius: 50% 50% 50% 4px;
+  background: #18181B;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .65);
+  transform: rotate(-45deg);
+}
+
+.squad-marker .flag-image, .squad-marker .flag-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(45deg) scale(1.25);
+}
+
+.flag-fallback {
+  display: grid;
+  place-items: center;
+  background: #27272A;
+  color: #FACC15;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.flag-image[hidden], .flag-fallback[hidden] { display: none; }
+
+.squad-cluster {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(250, 204, 21, .75);
+  border-radius: 50%;
+  background: rgba(24, 24, 27, .96);
+  box-shadow: 0 0 0 5px rgba(250, 204, 21, .16), 0 3px 14px rgba(0, 0, 0, .65);
+  color: #FACC15;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.marker-cluster { background: transparent; }
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  border: 1px solid #3F3F46;
+  background: #121215;
+  color: #FAFAFA;
+}
+
+.leaflet-popup-content-wrapper { border-radius: 8px; }
+.leaflet-popup-tip { box-shadow: none; }
+.leaflet-popup-content { margin: 14px; }
+
+.squad-popup-card { min-width: 210px; }
+
+.popup-flag-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: #A1A1AA;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.popup-flag {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #3F3F46;
+  border-radius: 5px;
+  background: #27272A;
+}
+
+.popup-flag .flag-image { width: 100%; height: 100%; object-fit: cover; }
+.popup-flag .flag-fallback { width: 100%; height: 100%; }
+
+.squad-popup-card h2 {
+  margin: 0 0 6px;
+  color: #FAFAFA;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.popup-location {
+  margin: 0;
+  color: #A1A1AA;
+  font-size: 12px;
+}
+
+.popup-description {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #27272A;
+  color: #D4D4D8;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.telegram-button {
+  display: block;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px solid #FACC15;
+  border-radius: 5px;
+  background: #FACC15;
+  color: #18181B;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.telegram-button:hover { background: #FDE047; }
+
+@media (max-width: 640px) {
+  .map-header { top: 14px; left: 14px; gap: 6px; }
+  .map-label { padding: 9px 10px; font-size: 11px; }
+  .map-label span { font-size: 9px; }
+  .squad-counter { padding: 0 8px; font-size: 9px; }
+  .search-panel { top: 78px; right: 14px; width: min(320px, calc(100vw - 28px)); }
+  .region-panel { width: min(340px, 88vw); }
+}

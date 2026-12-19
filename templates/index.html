@@ -3,133 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Russia | Operations Map</title>
+  <title>42MAP | Russia Operations Map</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #09090B;
-      color: #FAFAFA;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body, #map {
-      width: 100vw;
-      height: 100vh;
-      margin: 0;
-      overflow: hidden;
-      background: #09090B;
-    }
-
-    .map-label {
-      position: fixed;
-      z-index: 500;
-      top: 22px;
-      left: 24px;
-      padding: 10px 14px;
-      border: 1px solid #27272A;
-      border-radius: 6px;
-      background: rgba(18, 18, 21, .92);
-      color: #FAFAFA;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      pointer-events: none;
-    }
-
-    .map-label span {
-      display: block;
-      margin-top: 5px;
-      color: #A1A1AA;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .08em;
-    }
-
-    .leaflet-container { background: #09090B; }
-    .leaflet-interactive { transition: fill-opacity .12s ease, stroke .12s ease; }
-
-    .leaflet-tooltip.region-tooltip {
-      padding: 7px 10px;
-      border: 1px solid #3F3F46;
-      border-radius: 4px;
-      background: #121215;
-      box-shadow: none;
-      color: #FACC15;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .leaflet-tooltip.region-tooltip::before { display: none; }
-
-    .region-panel {
-      position: fixed;
-      z-index: 1000;
-      top: 0;
-      right: 0;
-      width: 340px;
-      height: 100vh;
-      padding: 28px 24px;
-      border-left: 1px solid #27272A;
-      background: #121215;
-      transform: translateX(100%);
-      transition: transform .24s ease;
-    }
-
-    .region-panel.open { transform: translateX(0); }
-
-    .close-button {
-      position: absolute;
-      top: 17px;
-      right: 18px;
-      width: 36px;
-      height: 36px;
-      border: 1px solid #3F3F46;
-      border-radius: 5px;
-      background: transparent;
-      color: #A1A1AA;
-      cursor: pointer;
-      font-size: 25px;
-      line-height: 1;
-    }
-
-    .close-button:hover { color: #FAFAFA; border-color: #71717A; }
-
-    .panel-kicker {
-      margin: 28px 0 10px;
-      color: #A1A1AA;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .region-panel h1 {
-      margin: 0 42px 18px 0;
-      color: #FAFAFA;
-      font-size: 24px;
-      line-height: 1.25;
-    }
-
-    .panel-copy {
-      padding-top: 18px;
-      border-top: 1px solid #27272A;
-      color: #A1A1AA;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    @media (max-width: 480px) {
-      .region-panel { width: min(340px, 88vw); }
-      .map-label { top: 14px; left: 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6">
 </head>
 <body>
   <div id="map" aria-label="Interactive map of Russia"></div>
-  <div class="map-label">RUSSIA <span>REGIONAL OPERATIONS MAP</span></div>
+  <header class="map-header">
+    <div class="map-label">42MAP <span>RUSSIA OPERATIONS</span></div>
+    <div class="squad-counter" id="squad-counter" aria-live="polite">LOADING SQUADS</div>
+  </header>
+  <form class="search-panel" id="search-form" role="search">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="squad-search" type="search" placeholder="Search squads or cities" autocomplete="off" aria-label="Search squads or cities">
+    <button id="clear-search" type="button" aria-label="Clear search" hidden>&times;</button>
+  </form>
 
   <aside class="region-panel" id="region-panel" aria-live="polite" aria-hidden="true">
     <button class="close-button" id="close-panel" type="button" aria-label="Close region details">&times;</button>
@@ -139,75 +29,7 @@
   </aside>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    const map = L.map("map", { zoomControl: true }).setView([62.0, 95.0], 3);
-
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: "abcd",
-      maxZoom: 19
-    }).addTo(map);
-
-    const defaultStyle = { color: "#3F3F46", weight: 1.5, fillColor: "#18181B", fillOpacity: 0.65 };
-    const selectedStyle = { color: "#FACC15", weight: 2.5, fillColor: "#FACC15", fillOpacity: 0.3 };
-    const panel = document.getElementById("region-panel");
-    const regionName = document.getElementById("region-name");
-    let selectedLayer = null;
-
-    function getRegionName(feature) {
-      const properties = feature.properties || {};
-      const name = properties.name || properties.NAME_1 || properties.name_1 ||
-        properties.NAME || properties.region || properties.Region || properties.title;
-      return name ? String(name) : "Unknown region";
-    }
-
-    function closePanel() {
-      panel.classList.remove("open");
-      panel.setAttribute("aria-hidden", "true");
-      if (selectedLayer) {
-        selectedLayer.setStyle(defaultStyle);
-        selectedLayer = null;
-      }
-    }
-
-    function onEachRegion(feature, layer) {
-      const name = getRegionName(feature);
-      layer.bindTooltip(name, { className: "region-tooltip", sticky: true, direction: "top" });
-
-      layer.on({
-        mouseover: function () {
-          if (layer !== selectedLayer) {
-            layer.setStyle({ color: "#FACC15", weight: 2.5 });
-          }
-          if (layer.bringToFront) layer.bringToFront();
-        },
-        mouseout: function () {
-          if (layer !== selectedLayer) layer.setStyle(defaultStyle);
-        },
-        click: function () {
-          if (selectedLayer && selectedLayer !== layer) selectedLayer.setStyle(defaultStyle);
-          selectedLayer = layer;
-          selectedLayer.setStyle(selectedStyle);
-          regionName.textContent = name;
-          panel.classList.add("open");
-          panel.setAttribute("aria-hidden", "false");
-        }
-      });
-    }
-
-    document.getElementById("close-panel").addEventListener("click", closePanel);
-
-    fetch("/static/russia.geojson")
-      .then(function (response) {
-        if (!response.ok) throw new Error("Could not load Russia region data (" + response.status + ").");
-        return response.json();
-      })
-      .then(function (data) {
-        L.geoJSON(data, { style: defaultStyle, onEachFeature: onEachRegion }).addTo(map);
-      })
-      .catch(function (error) {
-        console.error("Failed to load map regions:", error);
-      });
-  </script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=6"></script>
 </body>
 </html>
