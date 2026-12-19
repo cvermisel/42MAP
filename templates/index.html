@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>42MAP | Russia Operations Map</title>
+  <title>42MAP — Карта сквадов</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=9">
 </head>
 <body>
   <div id="map" aria-label="Interactive map of Russia"></div>
   <header class="map-header">
-    <div class="map-label">42MAP <span>RUSSIA OPERATIONS</span></div>
+    <div class="map-label">42MAP <span>КАРТА СКВАДОВ</span></div>
     <div class="squad-counter" id="squad-counter" aria-live="polite">LOADING SQUADS</div>
   </header>
   <form class="search-panel" id="search-form" role="search">
@@ -30,6 +30,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="{{ url_for('static', filename='app.js') }}?v=6"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=9"></script>
 </body>
 </html>
