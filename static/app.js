@@ -113,15 +113,31 @@
     return "/static/" + value.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
   }
 
-  function createFlag(flag, className) {
-    const container = document.createElement("div");
-    container.className = className;
-
+  function createFlagContent(container) {
     const fallback = document.createElement("span");
     fallback.className = "flag-fallback";
     fallback.textContent = "42";
     fallback.hidden = true;
     container.appendChild(fallback);
+    return fallback;
+  }
+
+  function createFlag(flag, className) {
+    const container = document.createElement("div");
+    container.className = className;
+
+    // Map pins get an inner circular viewport so the avatar fills the whole
+    // circle of the rotated pin with no black half-moon cutoff. The wrapper
+    // is not rotated, so its circular clip always matches the visible round
+    // part of the pin and the image needs no counter-rotation.
+    let host = container;
+    if (className === "squad-marker") {
+      host = document.createElement("div");
+      host.className = "marker-avatar";
+      container.appendChild(host);
+    }
+
+    const fallback = createFlagContent(host);
 
     const source = flagSource(flag);
     if (!source) {
@@ -137,7 +153,7 @@
       image.hidden = true;
       fallback.hidden = false;
     }, { once: true });
-    container.appendChild(image);
+    host.appendChild(image);
     return container;
   }
 

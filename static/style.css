@@ -186,23 +186,40 @@ html, body, #map {
 
 .squad-marker {
   position: relative;
-  display: grid;
+  display: block;
   width: 38px;
   height: 38px;
-  place-items: center;
-  overflow: hidden;
   border: 2px solid #FACC15;
   border-radius: 50% 50% 50% 4px;
   background: #18181B;
   box-shadow: 0 3px 14px rgba(0, 0, 0, .65);
+  /* Rotate the pin shape itself so the tail points down */
   transform: rotate(-45deg);
 }
 
-.squad-marker .flag-image, .squad-marker .flag-fallback {
+/* Inner circular viewport: clip-path is applied in the element's own
+   (unrotated) coordinate space, so a plain circle always aligns with the
+   visible round part of the pin — no black half-moon cutoff. The avatar and
+   fallback live inside this wrapper and never need counter-rotation. */
+.marker-avatar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  -webkit-clip-path: circle(50% at 50% 50%);
+  clip-path: circle(50% at 50% 50%);
+  background: #27272A;
+}
+
+.marker-avatar .flag-image,
+.marker-avatar .flag-fallback {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: rotate(45deg) scale(1.25);
+  object-position: center;
 }
 
 .flag-fallback {
