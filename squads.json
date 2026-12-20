@@ -1,5 +1,23 @@
 [
   {
+    "name": "ПХКонтраст",
+    "location": "Воронежская область",
+    "tg": "https://t.me/pxcontrast",
+    "flag": "flags/pxcontrast.jpg",
+    "desc": "Воронеж 42",
+    "lat": 50.9800393,
+    "lng": 40.1506507
+  },
+  {
+    "name": "ХайSup",
+    "location": "Воронежская область",
+    "tg": "https://t.me/hypology36",
+    "flag": "flags/hypology36.jpg",
+    "desc": "САППОРТ настоящих людей",
+    "lat": 50.9800393,
+    "lng": 40.1506507
+  },
+  {
     "name": "НовоХайп",
     "location": "Новосибирская область",
     "tg": "https://t.me/NovoHypeSQ",
@@ -9,6 +27,114 @@
     "lng": 78.866158
   },
   {
+    "name": "БАХ+",
+    "location": "Алтайский край",
+    "tg": "https://t.me/BAXPLUS42",
+    "flag": "flags/BAXPLUS42.jpg",
+    "desc": "",
+    "lat": 52.6932243,
+    "lng": 82.6931424
+  },
+  {
+    "name": "КАРП",
+    "location": "Тюменская область",
+    "tg": "https://t.me/PH_Temen",
+    "flag": "flags/PH_Temen.jpg",
+    "desc": "Самый лучший рыбный сквад Тюмени (единствинный)",
+    "lat": 58.8206488,
+    "lng": 70.3658837
+  },
+  {
+    "name": "Самарские Гойчики",
+    "location": "Самарская область",
+    "tg": "https://t.me/samarskie_goi_squad",
+    "flag": "flags/samarskie_goi_squad.jpg",
+    "desc": "42",
+    "lat": 52.676757,
+    "lng": 50.5873689
+  },
+  {
+    "name": "ПХРай",
+    "location": "Краснодарский край",
+    "tg": "https://t.me/ponaehi42",
+    "flag": "flags/ponaehi42.jpg",
+    "desc": "Сквад 42 сеструх/братух Краснодара",
+    "lat": 45.7682027,
+    "lng": 39.0258102
+  },
+  {
+    "name": "УРОД СКВАД КРАС",
+    "location": "Краснодарский край",
+    "tg": "https://t.me/yrodsquadkras",
+    "flag": "flags/yrodsquadkras.jpg",
+    "desc": "Краснодарский филлиал величайшего УРОД СКВАДА!",
+    "lat": 45.7682027,
+    "lng": 39.0258102
+  },
+  {
+    "name": "Урод Сквад",
+    "location": "Ростовская область",
+    "tg": "https://t.me/YROD_SQUAD",
+    "flag": "flags/YROD_SQUAD.jpg",
+    "desc": "💥УРОД СКВАД - РОСТОВСКИЙ СКВАД, С ПОДРАЗДЕЛЕНИЯМИ В МОСКВЕ, ПИТЕРЕ, КРАСНОДАРЕ И ЕВРОПЕ💥",
+    "lat": 47.6222451,
+    "lng": 40.7957942
+  },
+  {
+    "name": "ЕГЕТЛӘР",
+    "location": "Татарстан",
+    "tg": "https://t.me/egetlar42",
+    "flag": "flags/egetlar42.jpg",
+    "desc": "116",
+    "lat": 55.448217,
+    "lng": 50.4763591
+  },
+  {
+    "name": "ТХУ",
+    "location": "Тверская область",
+    "tg": "https://t.me/TXY42",
+    "flag": "flags/TXY42.jpg",
+    "desc": "Тверь 42",
+    "lat": 57.1134475,
+    "lng": 35.1744428
+  },
+  {
+    "name": "ПАХ",
+    "location": "Пермский край",
+    "tg": "https://t.me/PAXsqwad",
+    "flag": "flags/PAXsqwad.jpg",
+    "desc": "Сквад Пермских легенд",
+    "lat": 58.5951603,
+    "lng": 56.3159546
+  },
+  {
+    "name": "NoName Squad",
+    "location": "Нижегородская область",
+    "tg": "https://t.me/NoNameSquad42",
+    "flag": "flags/NoNameSquad42.jpg",
+    "desc": "Нижегородский сквад 42 братух",
+    "lat": 55.4718033,
+    "lng": 44.0911594
+  },
+  {
+    "name": "БраК",
+    "location": "Красноярский край",
+    "tg": "https://t.me/BraK24",
+    "flag": "flags/BraK24.jpg",
+    "desc": "БРАтухи Красноярска - мощнейшего 42 сквада Восточной Сибири.",
+    "lat": 63.3233807,
+    "lng": 97.0979974
+  },
+  {
+    "name": "ОБОРТ",
+    "location": "Омская область",
+    "tg": "https://t.me/obort42",
+    "flag": "flags/obort42.jpg",
+    "desc": "Омские братухи облученные радиационной трухой",
+    "lat": 56.0935263,
+    "lng": 73.5099936
+  },
+  {
     "name": "XXL СКВАД",
     "location": "Иркутская область",
     "tg": "https://t.me/xxlsqyad",
@@ -16,6 +142,51 @@
     "desc": "ГЛАВНЫЙ 42 СКВАД ИРКУТСКА",
     "lat": 56.6370122,
     "lng": 104.719221
+  },
+  {
+    "name": "ХОХМА",
+    "location": "Хабаровский край",
+    "tg": "https://t.me/PHkhv",
+    "flag": "flags/PHkhv.jpg",
+    "desc": "Хабаровское Объединения Хайповой Молодежи Амурской",
+    "lat": 51.6312684,
+    "lng": 136.121524
+  },
+  {
+    "name": "ШИК",
+    "location": "Кемеровская область",
+    "tg": "https://t.me/SHIK_Squad",
+    "flag": "flags/SHIK_Squad.jpg",
+    "desc": "Кузбасский сквад 42 братух",
+    "lat": 54.5335781,
+    "lng": 87.342861
+  },
+  {
+    "name": "Валюта ЯР",
+    "location": "Ярославская область",
+    "tg": "https://t.me/valutayar",
+    "flag": "flags/valutayar.jpg",
+    "desc": "ВАЛЮТА ЯР - ЛУЧШИЙ СКВАД ЯРОСЛАВЛЯ",
+    "lat": 57.7781976,
+    "lng": 39.0021095
+  },
+  {
+    "name": "ЭХ",
+    "location": "Ярославская область",
+    "tg": "https://t.me/exsqad",
+    "flag": "flags/exsqad.jpg",
+    "desc": "ЭХ - Эволюция Хайпа",
+    "lat": 57.7781976,
+    "lng": 39.0021095
+  },
+  {
+    "name": "ЧеПХ",
+    "location": "Челябинская область",
+    "tg": "https://t.me/ChePH42",
+    "flag": "flags/ChePH42.jpg",
+    "desc": "Штаб Партии хайпа в Челябинске.",
+    "lat": 54.4223954,
+    "lng": 61.1865846
   },
   {
     "name": "ПОЗОР СКВАД",
