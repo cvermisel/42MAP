@@ -1,7 +1,10 @@
 import json
+import re
 import sys
 from pathlib import Path
 
+import requests
+from bs4 import BeautifulSoup
 from geopy.exc import GeocoderServiceError
 from geopy.extra.rate_limiter import RateLimiter
 from geopy.geocoders import Nominatim
@@ -12,6 +15,14 @@ SQUADS_PATH = ROOT / "squads.txt"
 GEOJSON_PATH = ROOT / "static" / "russia.geojson"
 CACHE_PATH = ROOT / "geo_cache.json"
 OUTPUT_PATH = ROOT / "squads.json"
+FLAGS_DIR = ROOT / "static" / "flags"
+TELEGRAM_LINK_PATTERN = re.compile(r"^https://t\.me/([A-Za-z0-9_]{1,32})/?$")
+HTTP_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    )
+}
 EXAMPLE_LINE = "42 Иркутск | Иркутск | https://t.me/test | flags/irk.png | Описание"
 BELARUS_LOCATION_NAMES = {
     "минск",
@@ -98,6 +109,49 @@ def load_cache() -> dict:
     return cache
 
 
+def fetch_telegram_avatar(telegram: str) -> str:
+    """Download a Telegram channel avatar found on its public web page.
+
+    Returns the relative flag path (``flags/<slug>.jpg``) on success, or an
+    empty string when the link is invalid, the page has no avatar, or any
+    network error occurs.
+    """
+    match = TELEGRAM_LINK_PATTERN.match(telegram)
+    if match is None:
+        return ""
+    channel_slug = match.group(1)
+
+    FLAGS_DIR.mkdir(parents=True, exist_ok=True)
+    image_path = FLAGS_DIR / "{}.jpg".format(channel_slug)
+    relative_path = "flags/{}.jpg".format(channel_slug)
+    if image_path.exists():
+        return relative_path
+
+    try:
+        page_response = requests.get(telegram, headers=HTTP_HEADERS, timeout=30)
+        page_response.raise_for_status()
+        soup = BeautifulSoup(page_response.text, "html.parser")
+        og_image = soup.find("meta", property="og:image")
+        if og_image is None:
+            return ""
+        avatar_url = (og_image.get("content") or "").strip()
+        if not avatar_url:
+            return ""
+
+        image_response = requests.get(avatar_url, headers=HTTP_HEADERS, timeout=30)
+        image_response.raise_for_status()
+        if not image_response.content:
+            return ""
+        image_path.write_bytes(image_response.content)
+        return relative_path
+    except requests.RequestException as error:
+        print(
+            "Could not fetch Telegram avatar for {}: {}".format(telegram, error),
+            file=sys.stderr,
+        )
+        return ""
+
+
 def save_json(path: Path, data: object) -> None:
     path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n",
@@ -179,6 +233,9 @@ def build_squads() -> None:
                 raise ValueError(
                     "Invalid coordinate entry for {!r} in {}.".format(location, CACHE_PATH)
                 )
+
+            if not flag and telegram:
+                flag = fetch_telegram_avatar(telegram)
 
             squads.append(
                 {
