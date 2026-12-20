@@ -126,6 +126,24 @@
     "lng": 37.6063916
   },
   {
+    "name": "Урод Сквад МСК",
+    "location": "Москва",
+    "tg": "https://t.me/yrodsquadmsc",
+    "flag": "flags/yrodsquadmsc.jpg",
+    "desc": "",
+    "lat": 55.625578,
+    "lng": 37.6063916
+  },
+  {
+    "name": "ВАЛЮТА СКВАД",
+    "location": "Москва",
+    "tg": "https://t.me/valutasqsq",
+    "flag": "flags/valutasqsq.jpg",
+    "desc": "ЛУЧШИЙ СКВАД МОСКВЫ",
+    "lat": 55.625578,
+    "lng": 37.6063916
+  },
+  {
     "name": "Самарские Гойчики",
     "location": "Самарская область",
     "tg": "https://t.me/samarskie_goi_squad",
