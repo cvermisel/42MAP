@@ -339,3 +339,29 @@ html, body, #map {
 
 /* Hide Leaflet attribution bar */
 .leaflet-control-attribution { display: none !important; }
+
+/* --- Permanent fix for cut-off/zoomed map-marker avatars ---
+   Plain, unrotated circular marker. These !important rules override any
+   legacy pin-rotation styles so the avatar always fills the circle cleanly. */
+.squad-marker-circle {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffd600 !important;
+  background: #141414 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.7) !important;
+}
+.squad-marker-circle img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: none !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
