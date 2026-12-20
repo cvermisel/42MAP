@@ -1,11 +1,29 @@
 [
   {
-    "name": "42 Иркутск",
-    "location": "Иркутск",
-    "tg": "https://t.me/test",
-    "flag": "flags/irk.png",
-    "desc": "Описание",
-    "lat": 52.2891225,
-    "lng": 104.279829
+    "name": "НовоХайп",
+    "location": "Новосибирская область",
+    "tg": "https://t.me/NovoHypeSQ",
+    "flag": "flags/NovoHypeSQ.jpg",
+    "desc": "Новосибирский сквад Партии Хайпа. 42 братухи Пон?",
+    "lat": 55.8204953,
+    "lng": 78.866158
+  },
+  {
+    "name": "XXL СКВАД",
+    "location": "Иркутская область",
+    "tg": "https://t.me/xxlsqyad",
+    "flag": "flags/xxlsqyad.jpg",
+    "desc": "ГЛАВНЫЙ 42 СКВАД ИРКУТСКА",
+    "lat": 56.6370122,
+    "lng": 104.719221
+  },
+  {
+    "name": "ПОЗОР СКВАД",
+    "location": "Беларусь",
+    "tg": "https://t.me/pozorsquad",
+    "flag": "flags/pozorsquad.jpg",
+    "desc": "Единственный Минский сквад",
+    "lat": 53.4250605,
+    "lng": 27.6971358
   }
 ]
