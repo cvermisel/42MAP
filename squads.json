@@ -180,11 +180,29 @@
     "lng": 30.1586551
   },
   {
+    "name": "ДоДо squad",
+    "location": "Санкт-Петербург",
+    "tg": "https://t.me/DoDoSquad42",
+    "flag": "flags/DoDoSquad42.jpg",
+    "desc": "Великий сквад",
+    "lat": 59.9606739,
+    "lng": 30.1586551
+  },
+  {
     "name": "DLBB",
     "location": "Санкт-Петербург",
     "tg": "https://t.me/dlbborg",
     "flag": "flags/dlbborg.jpg",
     "desc": "Самая первая Хайповая Организация",
+    "lat": 59.9606739,
+    "lng": 30.1586551
+  },
+  {
+    "name": "Урод Сквад СПБ",
+    "location": "Санкт-Петербург",
+    "tg": "https://t.me/yrodsquadspb",
+    "flag": "flags/yrodsquadspb.jpg",
+    "desc": "Питерский филлиал великого УРОД СКВАДА!",
     "lat": 59.9606739,
     "lng": 30.1586551
   },
