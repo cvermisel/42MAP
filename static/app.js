@@ -210,14 +210,30 @@
     }
   }
 
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch];
+    });
+  }
+
   function makeMarker(squad) {
-    const iconContent = createFlag(squad.flag, "squad-marker");
+    // Plain, unrotated circular marker: an <img> when a flag/avatar exists,
+    // otherwise the default "42" text. No inline transform/rotate/scale.
+    const source = flagSource(squad.flag);
+    const inner = source
+      ? '<img src="' + escapeHtml(source) + '" alt="" onerror="this.style.display=\'none\';this.parentNode.querySelector(\'.flag-fallback\').style.display=\'grid\'">'
+      : "";
+    const iconContent =
+      '<div class="squad-marker-circle">' +
+      inner +
+      '<span class="flag-fallback"' + (source ? ' style="display:none"' : "") + '>42</span>' +
+      "</div>";
     const marker = L.marker([Number(squad.lat), Number(squad.lng)], {
       icon: L.divIcon({
         className: "squad-marker-wrap",
         html: iconContent,
-        iconSize: [38, 42],
-        iconAnchor: [19, 40]
+        iconSize: [38, 38],
+        iconAnchor: [19, 19]
       })
     });
     marker.bindPopup(createPopup(squad), { maxWidth: 320 });
