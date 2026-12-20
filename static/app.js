@@ -2,6 +2,7 @@
   "use strict";
 
   const map = L.map("map", {
+    attributionControl: false,
     zoomControl: true,
     maxZoom: 19,
     preferCanvas: true,
@@ -29,10 +30,6 @@
   });
   let selectedLayer = null;
   let squads = [];
-
-  map.attributionControl.addAttribution(
-    '&copy; <a href="https://www.geoboundaries.org">geoBoundaries</a> (OGL v3.0)'
-  );
 
   markerLayers.addTo(map);
 
